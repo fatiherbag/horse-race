@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { generateHorses, generateSchedule } from '../raceEngine'
+import { calculateStep, generateHorses, generateSchedule } from '../raceEngine'
 import { horseNames } from '@/constants/horseNames'
 import {
   HORSE_COUNT,
@@ -63,5 +63,9 @@ describe('generateSchedule', () => {
       expect(round.horseIds).toHaveLength(HORSES_PER_ROUND)
       expect(round.horseIds.every((id) => validIDs.has(id))).toBe(true)
     })
+  })
+
+  it('moves a horse deterministically when jitter is 0', () => {
+    expect(calculateStep(80, 1000, 0)).toBe(230) // (150 + 80) * 1s
   })
 })

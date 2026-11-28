@@ -6,3 +6,4 @@ export const MIN_CONDITION = 1
 export const MAX_CONDITION = 100
 export const BASE_SPEED = 150
 export const CONDITION_SPEED_FACTOR = 1 // with condition value this will be effective on speed
+export const SPEED_JITTER = 40

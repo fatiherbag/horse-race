@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { useRaceStore } from '../race'
 import { ROUND_COUNT } from '@/constants/race'
+import { calculateStep } from '@/services/raceEngine'
 
 describe('race store', () => {
   beforeEach(() => setActivePinia(createPinia()))

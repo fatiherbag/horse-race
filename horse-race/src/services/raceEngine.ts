@@ -7,6 +7,7 @@ import {
   MAX_CONDITION,
   MIN_CONDITION,
   ROUND_DISTANCES,
+  SPEED_JITTER,
 } from '@/constants/race'
 import type { Horse, Round } from '@/types/race'
 import { generateDistinctColors, randomInt, shuffleArray } from '@/utils/random'
@@ -43,7 +44,12 @@ export const generateSchedule = (horses: Horse[]): Round[] => {
   })
 }
 
-export const calculateStep = (condition: number, deltaMs: number): number => {
-  const speed = BASE_SPEED + condition * CONDITION_SPEED_FACTOR
+export const calculateStep = (
+  condition: number,
+  deltaMs: number,
+  jitter: number = SPEED_JITTER,
+): number => {
+  const randomness = jitter > 0 ? randomInt(-jitter, jitter) : 0
+  const speed = BASE_SPEED + condition * CONDITION_SPEED_FACTOR + randomness
   return (speed * deltaMs) / 1000
 }
