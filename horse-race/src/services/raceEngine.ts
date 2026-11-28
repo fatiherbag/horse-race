@@ -1,5 +1,7 @@
 import { horseNames } from '@/constants/horseNames'
 import {
+  BASE_SPEED,
+  CONDITION_SPEED_FACTOR,
   HORSE_COUNT,
   HORSES_PER_ROUND,
   MAX_CONDITION,
@@ -39,4 +41,9 @@ export const generateSchedule = (horses: Horse[]): Round[] => {
         .map((horse) => horse.id),
     }
   })
+}
+
+export const calculateStep = (condition: number, deltaMs: number): number => {
+  const speed = BASE_SPEED + condition * CONDITION_SPEED_FACTOR
+  return (speed * deltaMs) / 1000
 }

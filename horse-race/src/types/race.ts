@@ -13,4 +13,4 @@ export interface RoundResult {
   roundId: number
   rankings: number[] //horse ids in order of their ranking
 }
-export type RaceStatus = 'idle' | 'ready' | 'running' | 'finished'
+export type RaceStatus = 'idle' | 'ready' | 'running' | 'finished' | 'paused'
