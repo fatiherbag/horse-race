@@ -23,6 +23,7 @@ export const useRaceStore = defineStore('race', () => {
   const canStart = computed(() => status.value === 'ready' || status.value === 'paused')
 
   const currentRound = computed(() => schedule.value[currentRoundIndex.value])
+
   //helpers
   const resetRoundProgress = (round: Round | undefined) => {
     positions.value = Object.fromEntries((round?.horseIds ?? []).map((id) => [id, 0]))
