@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Horse } from '@/types/race'
 import { computed } from 'vue'
-
+import HorseIcon from './icons/HorseIcon.vue'
 const props = defineProps<{
   lane: number
   horse: Horse
@@ -23,7 +23,7 @@ const progress = computed(() => Math.min((props.position / props.distance) * 100
         :style="{ left: `${progress}%`, transform: `translateX(-${progress}%)` }"
         :title="horse.name"
       >
-        <span class="horse" :style="{ backgroundColor: horse.color }">🐎</span>
+        <HorseIcon class="horse" :style="{ color: horse.color }" />
       </div>
     </div>
   </div>
@@ -56,12 +56,6 @@ const progress = computed(() => Math.min((props.position / props.distance) * 100
   margin-top: -16px;
 }
 .horse {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  font-size: 20px;
-  transform: scaleX(-1);
+  display: block;
 }
 </style>

@@ -14,3 +14,38 @@ body {
   color: #222;
   background: #f4f4f4;
 }
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 80px);
+  background: #fff;
+  border: 1px solid #ccc;
+}
+.panel-title {
+  font-size: 14px;
+  padding: 8px;
+  text-align: center;
+  font-weight: 600;
+}
+.panel-title.horses {
+  background: #f0e45a;
+}
+.panel-title.program {
+  background: #4a7fd8;
+  color: #fff;
+}
+.panel-title.results {
+  background: #7cc36a;
+  color: #fff;
+}
+.panel-body {
+  overflow-y: auto;
+  flex: 1;
+}
+.empty {
+  padding: 16px;
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+}

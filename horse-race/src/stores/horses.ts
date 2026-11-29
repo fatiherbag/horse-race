@@ -22,5 +22,11 @@ export const useHorsesStore = defineStore('horses', () => {
     return horsesById.value.get(id)
   }
 
-  return { horses, horsesById, hasHorses, generate, getHorse }
+  function getHorsesByIds(ids: number[]): Horse[] {
+    return ids
+      .map((id) => horsesById.value.get(id))
+      .filter((horse): horse is Horse => horse !== undefined)
+  }
+
+  return { horses, horsesById, hasHorses, generate, getHorse, getHorsesByIds }
 })

@@ -29,4 +29,10 @@ describe('horses store', () => {
     expect(store.getHorse(firstHorse?.id)).toEqual(firstHorse)
     expect(store.getHorse(999)).toBeUndefined()
   })
+
+  it('resolves ids to horses skips unkwon ids', () => {
+    const store = useHorsesStore()
+    store.generate()
+    expect(store.getHorsesByIds([2, 999, 1]).map((horse) => horse.id)).toEqual([2, 1])
+  })
 })
