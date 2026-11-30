@@ -3,7 +3,6 @@ import { useHorsesStore } from './horses'
 import { computed, ref } from 'vue'
 import type { RaceStatus, Round, RoundResult } from '@/types/race'
 import { calculateStep, generateSchedule } from '@/services/raceEngine'
-import { ROUND_COUNT } from '@/constants/race'
 
 export const useRaceStore = defineStore('race', () => {
   const horsesStore = useHorsesStore()
